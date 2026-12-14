@@ -1,14 +1,4 @@
-import { Hono } from 'hono';
+import { createApp } from './app.ts';
 
-const app = new Hono().basePath('/api');
-
-app.get('/health', (c) => c.json({ status: 'ok' }));
-
-app.notFound((c) => c.json({ error: 'Not found' }, 404));
-
-app.onError((error, c) => {
-  console.error(error);
-  return c.json({ error: 'Internal server error' }, 500);
-});
-
-export default app;
+// Wrapped so the runtime's fetch is always called with its own `this`.
+export default createApp({ fetch: (input, init) => fetch(input, init) });

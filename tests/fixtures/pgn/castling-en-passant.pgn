@@ -1,0 +1,7 @@
+[Event "Fixture: castling both sides and en passant"]
+[White "WhitePlayer"]
+[Black "BlackPlayer"]
+[Result "0-1"]
+
+1. e4 Nf6 2. e5 d5 3. exd6 Qxd6 4. d4 Bf5 5. Nc3 Nc6 6. Be3 O-O-O 7. Nf3 e5
+8. Bd3 e4 9. O-O exd3 0-1

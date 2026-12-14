@@ -45,9 +45,9 @@ Other documented behaviour:
 
 The product requirement is **game URL only**, with no extra input from the user. Documented endpoints alone cannot meet it, so the import is a hybrid:
 
-1. **Validate the URL strictly.** Accept only `https://www.chess.com/game/live/{digits}` and `https://www.chess.com/game/daily/{digits}`. Never fetch the user's URL itself.
+1. **Validate the URL strictly.** Accept only `https` URLs on `chess.com` or `www.chess.com` with one of these paths: `/game/{live|daily}/{id}`, `/analysis/game/{live|daily}/{id}`, or the legacy `/{live|daily}/game/{id}`. A pasted URL without a scheme is allowed and treated as `https`. `/game/{id}` is rejected, because live and daily games use **separate ID spaces** (verified: the same number is a different game under each path). Never fetch the user's URL itself.
 2. **Resolve metadata through the undocumented `callback` endpoint.** Use it only to read the two usernames, the end date, and `isFinished`. The request is built from a fixed trusted origin and the validated numeric ID.
-3. **Fetch the PGN from the documented monthly archive.** Use `player/{white}/games/{YYYY}/{MM}`, matching on `url`. If the game is not there, try the adjacent month once (to cover games that ended near the turn of a month).
+3. **Fetch the PGN from the documented monthly archive.** Use `player/{white}/games/{YYYY}/{MM}`, where the month is the UTC month of the callback's `endTime`. Match on the canonical game `url`. If the game is not there, report it as not published yet. (An adjacent-month retry was considered and left out: the callback `endTime` matched the archive `end_time` exactly for both games tested.)
 4. **Accept only completed standard games.** Reject anything where `rules !== "chess"` or where the game is not finished.
 5. **Fall back gracefully.** If the callback endpoint fails, changes shape, or is unavailable, show a clear error and offer **PGN paste**. PGN paste is always available on the landing page.
 
@@ -59,7 +59,7 @@ Why this approach:
 
 Request hygiene:
 
-- At most about 3 upstream requests per import, made one at a time, each with a timeout.
+- Exactly 2 upstream requests per import, made one at a time, each with a timeout. Redirects are never followed.
 - A generic, identifying `User-Agent` with **no personal contact details**.
 
 ---
@@ -114,7 +114,7 @@ Free-plan limits:
 | -------------------- | --------------- | ---------------------------------- |
 | Worker requests      | 100,000 per day | Only `/api/*` calls run the Worker |
 | CPU time per request | 10 ms           | Archive parsing takes about 2 ms   |
-| Subrequests          | 50 per request  | Import uses about 3                |
+| Subrequests          | 50 per request  | Import uses 2                      |
 | Memory               | 128 MB          | Fine; no engine runs on the server |
 | Static asset size    | 25 MiB per file | Lite engine is 1.8 MiB             |
 
@@ -148,9 +148,9 @@ Notes:
 | Risk                                                                    | Fallback                                                                                                     |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | The undocumented `callback` endpoint changes or is blocked              | Validate its response at runtime, show a clear error, and offer PGN paste                                    |
-| The game is not yet in the archive, or is filed under a different month | Check the adjacent month once, then offer PGN paste                                                          |
-| Chess.com rate-limits or blocks the app                                 | Make requests one at a time, cap them at about 3 per import, use a timeout, and show user-facing errors      |
-| Large archives hit the Worker CPU limit                                 | Check the raw text for the ID before parsing the JSON                                                        |
+| The game is not yet in the archive, or is filed under a different month | Report it as not published yet, then offer PGN paste                                                         |
+| Chess.com rate-limits or blocks the app                                 | Make requests one at a time, use exactly 2 per import, use a timeout, and show user-facing errors            |
+| Large archives hit the Worker CPU limit                                 | Not mitigated yet. Parsing a 1.27 MB month took ~1.6 ms; extremely active players may exceed the 10 ms limit |
 | Analysis is slow on mobile                                              | Quick, Standard and Deep presets, a progress bar, and cancellation                                           |
 | The lite network gives noisier evaluations                              | Clamp negative centipawn loss to 0, use win-percentage thresholds, and keep brilliant detection conservative |
 | Variants and custom starting positions                                  | Accept standard chess only in the MVP                                                                        |

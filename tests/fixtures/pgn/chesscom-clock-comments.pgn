@@ -1,0 +1,18 @@
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.12.13"]
+[Round "-"]
+[White "AlphaPlayer"]
+[Black "beta_player"]
+[Result "0-1"]
+[CurrentPosition "rnb1k1nr/pppp1ppp/8/2b1p3/4P2q/5P2/PPPP2PP/RNBQKBNR w KQkq - 0 1"]
+[Timezone "UTC"]
+[WhiteElo "1362"]
+[BlackElo "1357"]
+[TimeControl "600"]
+[Termination "beta_player won by checkmate"]
+[SetUp "1"]
+[FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"]
+[Link "https://www.chess.com/game/live/100000000001"]
+
+1. f3 {[%clk 0:09:58.9]} 1... e5 {[%clk 0:09:58.8]} 2. g4 {[%clk 0:09:58]} 2... Qh4# {[%clk 0:09:57.9]} 0-1

@@ -4,7 +4,7 @@ Paste your chess game. Get unlimited free game reviews. No account required.
 
 Chess Analyzer is a free, lightweight web app that reviews completed Chess.com games. Stockfish runs in **your browser** (WebAssembly in a Web Worker). A small Cloudflare Worker only imports games.
 
-> **Status:** Phase 4 (chess engine) is complete. Move classification, accuracy and the review UI are not built yet. See [the Phase 1 feasibility report](docs/phase-1-technical-feasibility.md) for the roadmap and the decisions behind it.
+> **Status:** Phase 5 (analysis algorithms) is complete: move classification, great and brilliant detection, and accuracy ([docs/analysis-algorithms.md](docs/analysis-algorithms.md)). The review UI is not built yet. See [the Phase 1 feasibility report](docs/phase-1-technical-feasibility.md) for the roadmap and the decisions behind it.
 
 ## Stack
 

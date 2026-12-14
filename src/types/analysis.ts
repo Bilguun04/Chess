@@ -67,3 +67,69 @@ export interface GameEvaluation {
   multiPv: number;
   positions: EngineEvaluation[];
 }
+
+// ---------------------------------------------------------------------------
+// Game review (Phase 5)
+// ---------------------------------------------------------------------------
+
+/**
+ * Score from White's perspective, with mates kept separate from centipawns.
+ * `mate.moves` is the number of moves until mate (0: the position is checkmate).
+ */
+export type NormalizedScore =
+  { kind: 'cp'; cp: number } | { kind: 'mate'; winner: 'w' | 'b'; moves: number };
+
+export type MoveClassification =
+  'brilliant' | 'great' | 'best' | 'excellent' | 'good' | 'inaccuracy' | 'mistake' | 'blunder';
+
+/** Evaluation of one position, from White's perspective (for the evaluation bar and graph). */
+export interface PositionScore {
+  score: NormalizedScore;
+  /** Centipawns clamped to the evaluation ceiling; mates map to ±ceiling. */
+  cp: number;
+  /** White's winning chances, 0–100. */
+  winPercent: number;
+}
+
+export interface MoveAnalysis {
+  ply: number;
+  moveNumber: number;
+  color: 'w' | 'b';
+  san: string;
+  uci: string;
+  classification: MoveClassification;
+  /** The only legal move in the position. */
+  forced: boolean;
+  /** Centipawns lost compared with the engine's best move, never negative. */
+  cpLoss: number;
+  /** Mover's winning chances before and after the move, 0–100. */
+  winBefore: number;
+  winAfter: number;
+  /** Per-move accuracy, 0–100. */
+  accuracy: number;
+  /** Engine's recommended move in the position before this move. */
+  bestMove: string | null;
+  bestMoveSan: string | null;
+  /** Engine's principal variation from the position before this move (UCI). */
+  bestLine: string[];
+  /** Search depth of the position before this move. */
+  depth: number;
+}
+
+export interface PlayerAccuracy {
+  /** 0–100, or null when the player made no moves. */
+  accuracy: number | null;
+  moves: number;
+}
+
+export type ClassificationCounts = Record<MoveClassification, number>;
+
+export interface GameAnalysis {
+  depth: number;
+  multiPv: number;
+  /** Index 0 is the start position; index n is the position after ply n. */
+  positions: PositionScore[];
+  moves: MoveAnalysis[];
+  accuracy: { white: PlayerAccuracy; black: PlayerAccuracy };
+  counts: { white: ClassificationCounts; black: ClassificationCounts };
+}

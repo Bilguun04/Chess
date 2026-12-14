@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig([
-  globalIgnores(['dist', 'coverage', '.wrangler', 'worker-configuration.d.ts']),
+  globalIgnores(['dist', 'coverage', '.wrangler', 'worker-configuration.d.ts', 'public/stockfish']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [js.configs.recommended, tseslint.configs.strictTypeChecked],

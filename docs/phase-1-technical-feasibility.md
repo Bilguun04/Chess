@@ -253,15 +253,16 @@ Done when:
 
 ## 7. Decisions
 
-| #   | Decision                                                                                                                                                                                  | Made by       |
-| --- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| 1   | Import takes the **game URL only**, using the hybrid strategy in Section 1.2. PGN paste is the fallback                                                                                   | Project owner |
-| 2   | The project is licensed under **MIT**. Stockfish is shipped as a separate GPL-3.0 component                                                                                               | Project owner |
-| 3   | Chess.com requests carry **no personal contact information**                                                                                                                              | Project owner |
-| 4   | The engine is the lite single-threaded build, served as a static asset. There is no `stockfish.worker.ts` wrapper                                                                         | Engineering   |
-| 5   | Scaffolding uses `wrangler.jsonc` and the Cloudflare Vite plugin, not Hono's `cf` CLI starter                                                                                             | Engineering   |
-| 6   | TypeScript is pinned to 6.0.x, because typescript-eslint 8.x does not yet support TypeScript 7                                                                                            | Engineering   |
-| 7   | `@cloudflare/vite-plugin` is pinned to 1.x. Version 2.0 (2026-12-08) ignores `wrangler.jsonc` and requires `cloudflare.config.ts` and the beta `cf` CLI. The 1.x line is still maintained | Engineering   |
+| #   | Decision                                                                                                                                                                                                                           | Made by       |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| 1   | Import takes the **game URL only**, using the hybrid strategy in Section 1.2. PGN paste is the fallback                                                                                                                            | Project owner |
+| 2   | The project is licensed under **MIT**. Stockfish is shipped as a separate GPL-3.0 component                                                                                                                                        | Project owner |
+| 3   | Chess.com requests carry **no personal contact information**                                                                                                                                                                       | Project owner |
+| 4   | The engine is the lite single-threaded build, served as a static asset. There is no `stockfish.worker.ts` wrapper                                                                                                                  | Engineering   |
+| 5   | Scaffolding uses `wrangler.jsonc` and the Cloudflare Vite plugin, not Hono's `cf` CLI starter                                                                                                                                      | Engineering   |
+| 6   | TypeScript is pinned to 6.0.x, because typescript-eslint 8.x does not yet support TypeScript 7                                                                                                                                     | Engineering   |
+| 7   | `@cloudflare/vite-plugin` is pinned to 1.x. Version 2.0 (2026-12-08) ignores `wrangler.jsonc` and requires `cloudflare.config.ts` and the beta `cf` CLI. The 1.x line is still maintained                                          | Engineering   |
+| 8   | Each analysis preset caps search time per position (Quick 1 s, Standard 3 s, Deep 10 s) in addition to its depth. Uncapped depth 20 took 8 minutes for a sharp game, with one position taking 69 s; see `docs/engine-benchmark.md` | Engineering   |
 
 ## Sources
 

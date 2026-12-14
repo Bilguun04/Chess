@@ -33,7 +33,7 @@ function Card({
       aria-label={title}
       className={`rounded-lg border border-stone-200 bg-white p-3 shadow-sm ${className}`}
     >
-      {title && <h2 className="mb-2 text-sm font-semibold text-stone-500">{title}</h2>}
+      {title && <h2 className="mb-2 text-sm font-semibold text-stone-600">{title}</h2>}
       {children}
     </section>
   );

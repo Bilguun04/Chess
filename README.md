@@ -4,7 +4,7 @@ Paste your chess game. Get unlimited free game reviews. No account required.
 
 Chess Analyzer is a free, lightweight web app that reviews completed Chess.com games. Stockfish runs in **your browser** (WebAssembly in a Web Worker). A small Cloudflare Worker only imports games.
 
-> **Status:** Phase 6 (user interface) is complete: landing page, analysis page with board, evaluation bar and graph, move list, move ratings, accuracy and summary, on phones and desktops. How moves are rated: [docs/analysis-algorithms.md](docs/analysis-algorithms.md). Next: Phase 7 (end-to-end tests, accessibility and device testing). See [the Phase 1 feasibility report](docs/phase-1-technical-feasibility.md) for the roadmap and the decisions behind it.
+> **Status:** Phase 7 (quality assurance) is complete: end-to-end tests in Chromium, Firefox and WebKit (CI), accessibility and security fixes, license notices and a deployment guide. See [docs/phase-7-quality-review.md](docs/phase-7-quality-review.md) for results and open items. How moves are rated: [docs/analysis-algorithms.md](docs/analysis-algorithms.md). See [the Phase 1 feasibility report](docs/phase-1-technical-feasibility.md) for the roadmap and the decisions behind it.
 
 ## Stack
 
@@ -31,17 +31,19 @@ Then open the URL Vite prints. `GET /api/health` should return `{"status":"ok"}`
 
 ## Scripts
 
-| Script                            | What it does                                                                   |
-| --------------------------------- | ------------------------------------------------------------------------------ |
-| `npm run dev`                     | Starts the dev server (frontend and API)                                       |
-| `npm run build`                   | Type-checks, then builds the client and the Worker into `dist/`                |
-| `npm run preview`                 | Builds, then serves the production output locally in workerd                   |
-| `npm run typecheck`               | Runs `tsc -b` across the app, Worker and config projects                       |
-| `npm run lint`                    | Runs ESLint (type-aware)                                                       |
-| `npm run format` / `format:check` | Formats with Prettier, or checks formatting                                    |
-| `npm test`                        | Runs unit and integration tests once with Vitest                               |
-| `npm run bench:engine`            | Times full-game analysis with the real engine (see `docs/engine-benchmark.md`) |
-| `npm run cf-typegen`              | Regenerates `worker-configuration.d.ts` after changing `wrangler.jsonc`        |
+| Script                            | What it does                                                                                                 |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm run dev`                     | Starts the dev server (frontend and API)                                                                     |
+| `npm run build`                   | Type-checks, then builds the client and the Worker into `dist/`                                              |
+| `npm run preview`                 | Builds, then serves the production output locally in workerd                                                 |
+| `npm run typecheck`               | Runs `tsc -b` across the app, Worker and config projects                                                     |
+| `npm run lint`                    | Runs ESLint (type-aware)                                                                                     |
+| `npm run format` / `format:check` | Formats with Prettier, or checks formatting                                                                  |
+| `npm test`                        | Runs unit and integration tests once with Vitest                                                             |
+| `npm run test:e2e`                | Builds, then runs the Playwright end-to-end tests against `vite preview`. First run `npx playwright install` |
+| `npm run notices`                 | Regenerates `public/third-party-notices.txt` (`-- --check` to verify)                                        |
+| `npm run bench:engine`            | Times full-game analysis with the real engine (see `docs/engine-benchmark.md`)                               |
+| `npm run cf-typegen`              | Regenerates `worker-configuration.d.ts` after changing `wrangler.jsonc`                                      |
 
 ## Project layout
 
@@ -54,7 +56,7 @@ src/           React app (browser)
 worker/        Hono API (Cloudflare Worker)
 public/stockfish/  Vendored Stockfish build (GPL-3.0, see SOURCE.md)
 scripts/       Engine benchmark and the Node engine transport used by tests
-tests/         unit/ and integration/ tests (*.test.tsx run in jsdom, *.test.ts in Node)
+tests/         unit/ and integration/ (Vitest; *.test.tsx in jsdom, *.test.ts in Node), e2e/ (Playwright)
 docs/          Engineering reports and decisions
 ```
 
@@ -115,10 +117,10 @@ Stockfish runs entirely in the user's browser as a Web Worker. Nothing is analyz
 
 ## Deployment
 
-The app deploys to Cloudflare Workers with static assets (`npx wrangler deploy` after `npm run build`).
+The app deploys to Cloudflare Workers with static assets (`npx wrangler deploy` after `npm run build`). Step-by-step guide, custom domain, verification and rollback: [docs/deployment.md](docs/deployment.md).
 
 **Nothing is deployed automatically.** CI only runs checks.
 
 ## License
 
-[MIT](LICENSE). Third-party components keep their own licenses. Stockfish (`public/stockfish/`) is GPL-3.0 and is shipped unmodified as a separate component with its license and source link.
+[MIT](LICENSE). Third-party components keep their own licenses; their full notices are in `public/third-party-notices.txt`, served at `/third-party-notices.txt`. Stockfish (`public/stockfish/`) is GPL-3.0 and is shipped unmodified as a separate component with its license and source link.

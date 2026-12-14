@@ -1,3 +1,22 @@
+# Static asset headers (Cloudflare Workers static assets). Rules that match a path are
+# combined. Verified by tests/e2e/security.spec.ts against `vite preview`.
+#
+# Content-Security-Policy:
+#  - script-src 'wasm-unsafe-eval': Stockfish is WebAssembly; this allows compiling it
+#    without allowing JavaScript eval.
+#  - worker-src 'self': the engine runs as a Web Worker served from this origin.
+#  - connect-src 'self': the app only calls its own /api; Chess.com is reached by the
+#    Worker, never by the browser.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
 /stockfish/*
   Cache-Control: public, max-age=604800
-  X-Content-Type-Options: nosniff
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

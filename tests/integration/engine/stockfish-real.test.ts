@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createNodeEngineTransport } from '../../../scripts/node-engine-transport.ts';
 import { analyzeGame } from '../../../src/engine/analyzer.ts';
+import { reviewGame } from '../../../src/engine/review.ts';
 import { StockfishEngine } from '../../../src/engine/stockfish.ts';
 import { parsePgn } from '../../../src/utils/pgn.ts';
 
@@ -73,5 +74,30 @@ describe('real Stockfish (lite, single-threaded)', { timeout: 30_000 }, () => {
     // Before 4. Qxf7#, White to move has a forced mate in one.
     expect(result.positions[6]?.lines[0]?.score).toEqual({ kind: 'mate', value: 1 });
     expect(result.positions[6]?.bestMove).toBe('h5f7');
+  });
+
+  it('runs the whole pipeline: real evaluations through to a review', async () => {
+    const sf = await startEngine();
+    const pgn = readFileSync(new URL('../../fixtures/pgn/checkmate.pgn', import.meta.url), 'utf8');
+    const parsed = parsePgn(pgn);
+    if (!parsed.ok) throw new Error(parsed.error.code);
+
+    const review = reviewGame(
+      parsed.game,
+      await analyzeGame(parsed.game, sf, { depth: 10, multiPv: 2 }),
+    );
+
+    const bySan = new Map(review.moves.map((move) => [`${move.color}${move.san}`, move]));
+    // 3... Nf6?? allows mate in one; 4. Qxf7# takes it.
+    expect(bySan.get('bNf6')?.classification).toBe('blunder');
+    expect(bySan.get('bNf6')?.bestMoveSan).not.toBe('Nf6');
+    expect(['best', 'great']).toContain(bySan.get('wQxf7#')?.classification);
+    expect(review.positions.at(-1)?.score).toEqual({ kind: 'mate', winner: 'w', moves: 0 });
+    const { white, black } = review.accuracy;
+    expect(white.moves).toBe(4);
+    expect(black.moves).toBe(3);
+    expect(white.accuracy).not.toBeNull();
+    expect(black.accuracy).not.toBeNull();
+    expect(white.accuracy ?? 0).toBeGreaterThan(black.accuracy ?? 100);
   });
 });

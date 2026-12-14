@@ -41,7 +41,7 @@ export function AnalysisProgress({
         <div className="flex items-center justify-between gap-2 text-sm">
           <span>
             Analyzing ({PRESET_LABELS[preset]}, depth {ANALYSIS_PRESETS[preset].depth})…{' '}
-            <span className="tabular-nums text-stone-500">
+            <span className="tabular-nums text-stone-600">
               {completed}/{total} positions
             </span>
           </span>

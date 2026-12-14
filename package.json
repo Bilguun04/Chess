@@ -15,7 +15,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "cf-typegen": "wrangler types",
-    "bench:engine": "node scripts/benchmark-engine.ts"
+    "bench:engine": "node scripts/benchmark-engine.ts",
+    "test:e2e": "playwright test",
+    "notices": "node scripts/third-party-notices.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",
@@ -27,8 +29,10 @@
     "recharts": "^3.11.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@cloudflare/vite-plugin": "^1.72.2",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

@@ -24,7 +24,7 @@ export function PlayerBar({ player, color, accuracy }: PlayerBarProps) {
         <span className="sr-only">{side}:</span>
         <span className="truncate font-semibold">{player.username}</span>
         {player.rating !== null && (
-          <span className="text-sm text-stone-500">({player.rating})</span>
+          <span className="text-sm text-stone-600">({player.rating})</span>
         )}
       </div>
       {accuracy && (

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Chessboard, type Arrow } from 'react-chessboard';
 import type { MoveClassification } from '../../types/analysis.ts';
 import type { ChessMove } from '../../types/chess.ts';
@@ -20,6 +20,14 @@ const DARK_SQUARE = '#7d8f86';
 const LAST_MOVE = 'rgba(250, 204, 21, 0.45)';
 const BEST_MOVE_ARROW = 'rgba(8, 145, 178, 0.85)';
 
+/** Honors the operating system's "reduce motion" setting. */
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
+
 /** Read-only board for reviewing a game. Pieces cannot be dragged. */
 export function ChessBoard({
   fen,
@@ -28,6 +36,7 @@ export function ChessBoard({
   lastMoveClassification,
   bestMove,
 }: ChessBoardProps) {
+  const [reduceMotion] = useState(prefersReducedMotion);
   const squareStyles = useMemo(() => {
     if (!lastMove) return {};
     const { from, to } = uciSquares(lastMove.uci);
@@ -52,20 +61,28 @@ export function ChessBoard({
       aria-label={`Chess board${lastMove ? ` after ${lastMove.san}` : ', starting position'}`}
       className="w-full overflow-hidden rounded-md shadow-sm"
     >
-      <Chessboard
-        options={{
-          id: 'review-board',
-          position: fen,
-          boardOrientation: orientation,
-          allowDragging: false,
-          allowDrawingArrows: false,
-          arrows,
-          squareStyles,
-          lightSquareStyle: { backgroundColor: LIGHT_SQUARE },
-          darkSquareStyle: { backgroundColor: DARK_SQUARE },
-          animationDurationInMs: 150,
-        }}
-      />
+      {/*
+        react-chessboard renders every piece as a draggable button, even with dragging
+        off. The board is display-only, so it is inert: those controls do not take keyboard
+        focus or clutter screen readers. The move list is the accessible way to navigate.
+      */}
+      <div inert>
+        <Chessboard
+          options={{
+            id: 'review-board',
+            position: fen,
+            boardOrientation: orientation,
+            allowDragging: false,
+            allowDrawingArrows: false,
+            arrows,
+            squareStyles,
+            lightSquareStyle: { backgroundColor: LIGHT_SQUARE },
+            darkSquareStyle: { backgroundColor: DARK_SQUARE },
+            animationDurationInMs: 150,
+            showAnimations: !reduceMotion,
+          }}
+        />
+      </div>
     </div>
   );
 }

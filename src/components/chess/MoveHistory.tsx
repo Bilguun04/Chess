@@ -94,7 +94,7 @@ export function MoveHistory({ moves, review, ply, onSelect }: MoveHistoryProps) 
           key={row.moveNumber}
           className="grid grid-cols-[2.5rem_1fr_1fr] items-center gap-1 odd:bg-stone-50"
         >
-          <span className="pl-2 font-mono text-xs text-stone-500">{row.moveNumber}.</span>
+          <span className="pl-2 font-mono text-xs text-stone-600">{row.moveNumber}.</span>
           {renderMove(row.white)}
           {renderMove(row.black)}
         </li>

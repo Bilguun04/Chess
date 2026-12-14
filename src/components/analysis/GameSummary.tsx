@@ -15,7 +15,7 @@ export function GameSummary({ analysis, white, black }: GameSummaryProps) {
     <table className="w-full text-sm">
       <caption className="sr-only">Game summary</caption>
       <thead>
-        <tr className="text-stone-500">
+        <tr className="text-stone-600">
           <th scope="col" className="py-1 text-left font-normal">
             <span className="sr-only">Classification</span>
           </th>

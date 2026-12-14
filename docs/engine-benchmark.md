@@ -45,10 +45,23 @@ Headless Chrome 159, through the app's Web Worker transport:
 - A 7-ply game was analyzed with the Quick preset in **0.5 s**.
 - Cross-origin isolation was **not** required.
 
+### Full review in the app (Phase 7)
+
+Measured on 2026-12-13 on the same laptop, through the real UI against the production build (`vite preview`): from pressing Analyze to the finished review, for the Kasparov–Topalov game (88 positions) with the Quick preset.
+
+| Browser (headless, Playwright) | Quick, whole game |
+| ------------------------------ | ----------------- |
+| Chromium                       | 7.4 s             |
+| Firefox                        | 6.5 s             |
+
+Both match the Node figure of 7.8 s, so the Web Worker adds no measurable overhead. In earlier Phase 6 checks, Standard took 59–66 s for this game in headless Chrome.
+
+**DevTools CPU throttling is not a phone substitute.** With Chrome's 4× CPU throttling, the same review took 8.5 s. The throttle slows the page's main thread, but not the engine's Web Worker, so it cannot estimate phone performance.
+
 ## Not yet measured
 
-- **Mobile devices.** These must be measured on real hardware; expect roughly 2–4 times slower than this laptop.
-- **Other browsers.** Firefox and Safari are not yet measured.
+- **Mobile devices.** These must be measured on real hardware; emulation does not slow the engine (see above). Expect roughly 2–4 times slower than this laptop.
+- **Safari.** WebKit runs the end-to-end tests in CI, but its speed has not been measured.
 - **Typical games.** Games between club players are usually less sharp than this fixture.
 
 ## Takeaways

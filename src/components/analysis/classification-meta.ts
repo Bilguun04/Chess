@@ -14,14 +14,14 @@ export interface ClassificationMeta {
 
 /**
  * How each classification is shown. Every one carries a text label and a symbol, so
- * color is never the only signal.
+ * color is never the only signal. Badge and text colors meet WCAG AA contrast (4.5:1).
  */
 export const CLASSIFICATION_META: Record<MoveClassification, ClassificationMeta> = {
   brilliant: {
     label: 'Brilliant',
     symbol: CLASSIFICATION_SYMBOLS.brilliant,
     text: 'text-cyan-700',
-    badge: 'bg-cyan-600 text-white',
+    badge: 'bg-cyan-700 text-white',
     hex: '#0891b2',
   },
   great: {
@@ -35,7 +35,7 @@ export const CLASSIFICATION_META: Record<MoveClassification, ClassificationMeta>
     label: 'Best',
     symbol: CLASSIFICATION_SYMBOLS.best,
     text: 'text-emerald-700',
-    badge: 'bg-emerald-600 text-white',
+    badge: 'bg-emerald-700 text-white',
     hex: '#059669',
   },
   excellent: {
@@ -63,7 +63,7 @@ export const CLASSIFICATION_META: Record<MoveClassification, ClassificationMeta>
     label: 'Mistake',
     symbol: CLASSIFICATION_SYMBOLS.mistake,
     text: 'text-orange-700',
-    badge: 'bg-orange-600 text-white',
+    badge: 'bg-orange-700 text-white',
     hex: '#ea580c',
   },
   blunder: {

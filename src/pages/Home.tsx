@@ -118,7 +118,7 @@ export function Home({ onGame, fetch }: HomeProps) {
             {urlError}
           </p>
         )}
-        <p className="text-xs text-stone-500">Only completed games can be analyzed.</p>
+        <p className="text-xs text-stone-600">Only completed games can be analyzed.</p>
       </form>
 
       <section className="space-y-2">
@@ -166,9 +166,12 @@ export function Home({ onGame, fetch }: HomeProps) {
         )}
       </section>
 
-      <p className="text-xs text-stone-500">
+      <p className="text-xs text-stone-600">
         The Stockfish chess engine runs in your browser, so your games are analyzed on your own
-        device. Move ratings and accuracy are this site&apos;s own estimates, not Chess.com&apos;s.
+        device. Move ratings and accuracy are this site&apos;s own estimates, not Chess.com&apos;s.{' '}
+        <a href="/third-party-notices.txt" className="underline underline-offset-2">
+          Open-source licenses
+        </a>
       </p>
     </main>
   );

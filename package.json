@@ -21,7 +21,10 @@
     "chess.js": "^1.4.0",
     "hono": "^5.0.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-chessboard": "^5.12.4",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.72.2",

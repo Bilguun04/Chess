@@ -4,16 +4,16 @@ Paste your chess game. Get unlimited free game reviews. No account required.
 
 Chess Analyzer is a free, lightweight web app that reviews completed Chess.com games. Stockfish runs in **your browser** (WebAssembly in a Web Worker). A small Cloudflare Worker only imports games.
 
-> **Status:** Phase 5 (analysis algorithms) is complete: move classification, great and brilliant detection, and accuracy ([docs/analysis-algorithms.md](docs/analysis-algorithms.md)). The review UI is not built yet. See [the Phase 1 feasibility report](docs/phase-1-technical-feasibility.md) for the roadmap and the decisions behind it.
+> **Status:** Phase 6 (user interface) is complete: landing page, analysis page with board, evaluation bar and graph, move list, move ratings, accuracy and summary, on phones and desktops. How moves are rated: [docs/analysis-algorithms.md](docs/analysis-algorithms.md). Next: Phase 7 (end-to-end tests, accessibility and device testing). See [the Phase 1 feasibility report](docs/phase-1-technical-feasibility.md) for the roadmap and the decisions behind it.
 
 ## Stack
 
-| Layer    | Tools                                                           |
-| -------- | --------------------------------------------------------------- |
-| Frontend | React, Vite, TypeScript (strict), Tailwind CSS                  |
-| API      | Hono on Cloudflare Workers (`/api/*` only)                      |
-| Engine   | Stockfish 19 lite, single-threaded WASM, in a Web Worker        |
-| Quality  | Vitest, React Testing Library, ESLint, Prettier, GitHub Actions |
+| Layer    | Tools                                                                                |
+| -------- | ------------------------------------------------------------------------------------ |
+| Frontend | React, Vite, TypeScript (strict), Tailwind CSS, react-chessboard, Recharts, chess.js |
+| API      | Hono on Cloudflare Workers (`/api/*` only)                                           |
+| Engine   | Stockfish 19 lite, single-threaded WASM, in a Web Worker                             |
+| Quality  | Vitest, React Testing Library, ESLint, Prettier, GitHub Actions                      |
 
 ## Requirements
 
@@ -47,7 +47,10 @@ Then open the URL Vite prints. `GET /api/health` should return `{"status":"ok"}`
 
 ```text
 src/           React app (browser)
-  engine/      Stockfish lifecycle, UCI parsing, game analysis (no React)
+  pages/       Landing page and analysis page (the analysis page loads on demand)
+  components/  Board, evaluation bar, move list, graph, summary
+  hooks/       Move navigation and the analysis run (engine lifecycle, progress, cancel)
+  engine/      Stockfish lifecycle, UCI parsing, game analysis and review (no React)
 worker/        Hono API (Cloudflare Worker)
 public/stockfish/  Vendored Stockfish build (GPL-3.0, see SOURCE.md)
 scripts/       Engine benchmark and the Node engine transport used by tests
@@ -102,6 +105,13 @@ Stockfish runs entirely in the user's browser as a Web Worker. Nothing is analyz
 
 - **Per position:** two engine lines (MultiPV 2). Repeated positions are searched once. Checkmate and stalemate positions are scored without a search.
 - **Benchmarks:** see [docs/engine-benchmark.md](docs/engine-benchmark.md).
+
+## Using the analysis page
+
+- **Navigate:** the buttons under the board, a click on any move or on the graph, or the ← → Home End keys.
+- **Board:** the last move is highlighted; the arrow shows the engine's best move in the displayed position.
+- **Depth:** analysis starts automatically (Quick on phones and touch devices, Standard elsewhere). Cancel it, or pick another depth and re-analyze.
+- **Layout:** one column on phones; two columns on desktops and on landscape screens at least 640 px wide.
 
 ## Deployment
 

@@ -1,1 +1,27 @@
 @import 'tailwindcss';
+
+@layer base {
+  html {
+    background-color: var(--color-stone-100);
+    color: var(--color-stone-900);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-600);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Two-column analysis layout: desktops, and landscape phones and tablets, where a
+ * single column would leave the board tiny or push the controls off screen.
+ */
+@custom-variant wide {
+  @media (min-width: 64rem) {
+    @slot;
+  }
+  @media (orientation: landscape) and (min-width: 40rem) {
+    @slot;
+  }
+}
